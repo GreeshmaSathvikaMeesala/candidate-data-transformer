@@ -1,0 +1,39 @@
+{
+  "applicant_id": "ATS-90211",
+  "usr_first_name": "Alexander",
+  "usr_last_name": "Chen",
+  "contact_email": "alex.chen@engineering.io",
+  "contact_phone": "+1 415-555-2671",
+  "location_info": {
+    "city": "San Francisco",
+    "region": "California",
+    "country": "United States"
+  },
+  "headline_text": "Lead Distributed Systems Engineer",
+  "total_years_exp": 8.5,
+  "technical_skills": ["Python3", "TypeScript", "Docker", "Kubernetes", "GraphQL", "AWS"],
+  "work_history": [
+    {
+      "organization": "CloudScale Systems",
+      "job_title": "Principal Architect",
+      "start_date": "2022-03",
+      "end_date": "Present",
+      "description": "Architected high-throughput data processing pipelines in Go and Python."
+    },
+    {
+      "organization": "TechCorp Inc.",
+      "job_title": "Senior Staff Engineer",
+      "start_date": "2018-06",
+      "end_date": "2022-02",
+      "description": "Led backend microservices team."
+    }
+  ],
+  "education_history": [
+    {
+      "school_name": "University of California, Berkeley",
+      "degree_name": "Bachelor of Science",
+      "major": "Computer Science",
+      "graduation_year": 2018
+    }
+  ]
+}

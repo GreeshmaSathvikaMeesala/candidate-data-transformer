@@ -1,0 +1,70 @@
+{
+  "full_name": "Alexander Chen",
+  "primary_email": "alex.chen.work@gmail.com",
+  "phone": "+14155552671",
+  "skills": [
+    "Amazon Web Services",
+    "Docker",
+    "Go",
+    "GraphQL",
+    "Java",
+    "JavaScript",
+    "Kubernetes",
+    "Node.js",
+    "PostgreSQL",
+    "Python",
+    "React",
+    "Rust",
+    "SQL",
+    "System Design",
+    "TypeScript"
+  ],
+  "overall_confidence": 0.9,
+  "provenance": [
+    {
+      "field": "full_name",
+      "source": "ats_json_ats_candidate_902.json_candidate_1",
+      "method": "highest_authority_win"
+    },
+    {
+      "field": "emails",
+      "source": "ats_json_ats_candidate_902.json_candidate_1, recruiter_csv_recruiter_export.csv_row_1",
+      "method": "merged_unique_set"
+    },
+    {
+      "field": "phones",
+      "source": "ats_json_ats_candidate_902.json_candidate_1",
+      "method": "e164_normalization_and_dedup"
+    },
+    {
+      "field": "location",
+      "source": "ats_json_ats_candidate_902.json_candidate_1",
+      "method": "highest_authority_win"
+    },
+    {
+      "field": "links",
+      "source": "multi_source",
+      "method": "first_valid_extraction"
+    },
+    {
+      "field": "headline",
+      "source": "multi_source",
+      "method": "highest_authority_win"
+    },
+    {
+      "field": "skills",
+      "source": "multi_source",
+      "method": "taxonomy_canonicalization_and_confidence_scoring"
+    },
+    {
+      "field": "experience",
+      "source": "multi_source",
+      "method": "chronological_history_merge"
+    },
+    {
+      "field": "education",
+      "source": "multi_source",
+      "method": "structured_academics_merge"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Interview Notes for Alex Chen - Technical Phone Screen (June 2026)
+Interviewer: Sarah Jenkins (Technical Recruiter)
+
+Notes:
+- Candidate: Alex Chen demonstrated strong system design skills and deep familiarity with Python and Kubernetes.
+- Excellent communication style. Highly endorsed for Staff level position.
+- Mentioned expertise in PostgreSQL, REST APIs, and System Design.

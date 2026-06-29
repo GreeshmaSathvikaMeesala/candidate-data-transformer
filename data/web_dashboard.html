@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eightfold Multi-Source Candidate Visualizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.2);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); padding: 2rem; }
+        header { margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        h1 { font-size: 1.75rem; font-weight: 700; color: var(--accent-color); }
+        .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .card-header { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; color: var(--accent-color); display: flex; justify-content: space-between; align-items: center; }
+        .badge { background: rgba(16, 185, 129, 0.15); color: var(--success-color); padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; }
+        .field-group { margin-bottom: 1rem; }
+        .field-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .field-value { font-size: 1rem; font-weight: 500; }
+        .skills-container { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+        .skill-tag { background: #334155; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+        .skill-conf { font-size: 0.7rem; color: var(--accent-color); background: rgba(56, 189, 248, 0.1); padding: 2px 5px; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.85rem; }
+        th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid var(--border-color); }
+        th { color: var(--text-muted); font-weight: 500; }
+        pre { background: #090d16; padding: 1rem; border-radius: 8px; font-family: monospace; font-size: 0.85rem; overflow-x: auto; color: #a5f3fc; border: 1px solid #1e293b; }
+        .tab-buttons { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+        .tab-btn { background: #334155; color: var(--text-main); border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+        .tab-btn.active { background: var(--accent-color); color: #0f172a; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Candidate Profile Visualizer</h1>
+            <div class="subtitle">Multi-Source Extraction, Provenance Tracking & Runtime Projection Engine</div>
+        </div>
+        <div class="badge" id="conf-badge">Confidence: --</div>
+    </header>
+
+    <div class="grid">
+        <!-- Canonical Profile View -->
+        <div class="card">
+            <div class="card-header">
+                <span>Unified Canonical Profile</span>
+                <span style="font-size:0.8rem; color:var(--text-muted);" id="cand-id">ID: --</span>
+            </div>
+
+            <div class="field-group">
+                <div class="field-label">Full Name</div>
+                <div class="field-value" id="disp-name">--</div>
+            </div>
+
+            <div class="grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 1rem;">
+                <div>
+                    <div class="field-label">Emails</div>
+                    <div class="field-value" id="disp-emails">--</div>
+                </div>
+                <div>
+                    <div class="field-label">Phones (E.164)</div>
+                    <div class="field-value" id="disp-phones">--</div>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <div class="field-label">Headline / Role</div>
+                <div class="field-value" id="disp-headline">--</div>
+            </div>
+
+            <div class="field-group">
+                <div class="field-label">Canonical Skills & Confidence</div>
+                <div class="skills-container" id="disp-skills"></div>
+            </div>
+
+            <div class="field-group" style="margin-top: 1.5rem;">
+                <div class="field-label">Field Provenance Log</div>
+                <table>
+                    <thead>
+                        <tr><th>Field</th><th>Source</th><th>Method</th></tr>
+                    </thead>
+                    <tbody id="provenance-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Projected JSON View & Controls -->
+        <div class="card">
+            <div class="card-header">
+                <span>Runtime Output Projection</span>
+            </div>
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('canonical')">Canonical JSON</button>
+                <button class="tab-btn" onclick="showTab('projected')">Custom Config JSON</button>
+            </div>
+            <pre id="json-viewer"></pre>
+        </div>
+    </div>
+
+    <script>
+        const canonicalData = {"candidate_id": "cand_alex_chen_88", "full_name": "Alexander Chen", "emails": ["alex.chen.work@gmail.com", "alex.chen@engineering.io"], "phones": ["+14155552671"], "location": {"city": "San Francisco", "region": "California", "country": "US"}, "links": {"linkedin": "https://linkedin.com/in/alexchen-tech", "github": "https://github.com/alexchen-dev", "portfolio": "https://alexchen.dev", "other": []}, "headline": "Lead Distributed Systems Engineer", "years_experience": 8.5, "skills": [{"name": "Amazon Web Services", "confidence": 1.0, "sources": ["ats_json_ats_candidate_902.json_candidate_1", "resume_text_resume_alex_chen.txt"]}, {"name": "Docker", "confidence": 1.0, "sources": ["ats_json_ats_candidate_902.json_candidate_1", "resume_text_resume_alex_chen.txt"]}, {"name": "Go", "confidence": 0.8, "sources": ["github_api_github_octocat.json_alexchen-dev"]}, {"name": "GraphQL", "confidence": 1.0, "sources": ["ats_json_ats_candidate_902.json_candidate_1", "resume_text_resume_alex_chen.txt"]}, {"name": "Java", "confidence": 0.9, "sources": ["resume_text_resume_alex_chen.txt"]}, {"name": "JavaScript", "confidence": 0.85, "sources": ["recruiter_csv_recruiter_export.csv_row_1"]}, {"name": "Kubernetes", "confidence": 1.0, "sources": ["ats_json_ats_candidate_902.json_candidate_1", "recruiter_notes_recruiter_notes_alex.txt", "resume_text_resume_alex_chen.txt"]}, {"name": "Node.js", "confidence": 0.9, "sources": ["resume_text_resume_alex_chen.txt"]}, {"name": "PostgreSQL", "confidence": 1.0, "sources": ["recruiter_csv_recruiter_export.csv_row_1", "resume_text_resume_alex_chen.txt"]}, {"name": "Python", "confidence": 1.0, "sources": ["ats_json_ats_candidate_902.json_candidate_1", "github_api_github_octocat.json_alexchen-dev", "recruiter_csv_recruiter_export.csv_row_1", "recruiter_notes_recruiter_notes_alex.txt", "resume_text_resume_alex_chen.txt"]}, {"name": "React", "confidence": 1.0, "sources": ["recruiter_csv_recruiter_export.csv_row_1", "resume_text_resume_alex_chen.txt"]}, {"name": "Rust", "confidence": 0.8, "sources": ["github_api_github_octocat.json_alexchen-dev"]}, {"name": "SQL", "confidence": 0.9, "sources": ["resume_text_resume_alex_chen.txt"]}, {"name": "System Design", "confidence": 0.7, "sources": ["recruiter_notes_recruiter_notes_alex.txt"]}, {"name": "TypeScript", "confidence": 1.0, "sources": ["ats_json_ats_candidate_902.json_candidate_1", "github_api_github_octocat.json_alexchen-dev", "resume_text_resume_alex_chen.txt"]}], "experience": [{"company": "CloudScale Systems", "title": "Principal Architect", "start": "2022-03", "end": "Present", "summary": "Architected high-throughput data processing pipelines in Go and Python."}, {"company": "TechCorp Inc.", "title": "Senior Staff Engineer", "start": "2018-06", "end": "2022-02", "summary": "Led backend microservices team."}], "education": [{"institution": "University of California, Berkeley", "degree": "Bachelor of Science", "field": "Computer Science", "end_year": 2018}], "provenance": [{"field": "full_name", "source": "ats_json_ats_candidate_902.json_candidate_1", "method": "highest_authority_win"}, {"field": "emails", "source": "ats_json_ats_candidate_902.json_candidate_1, recruiter_csv_recruiter_export.csv_row_1", "method": "merged_unique_set"}, {"field": "phones", "source": "ats_json_ats_candidate_902.json_candidate_1", "method": "e164_normalization_and_dedup"}, {"field": "location", "source": "ats_json_ats_candidate_902.json_candidate_1", "method": "highest_authority_win"}, {"field": "links", "source": "multi_source", "method": "first_valid_extraction"}, {"field": "headline", "source": "multi_source", "method": "highest_authority_win"}, {"field": "skills", "source": "multi_source", "method": "taxonomy_canonicalization_and_confidence_scoring"}, {"field": "experience", "source": "multi_source", "method": "chronological_history_merge"}, {"field": "education", "source": "multi_source", "method": "structured_academics_merge"}], "overall_confidence": 0.9};
+        const projectedData = {"full_name": "Alexander Chen", "primary_email": "alex.chen.work@gmail.com", "phone": "+14155552671", "skills": ["Amazon Web Services", "Docker", "Go", "GraphQL", "Java", "JavaScript", "Kubernetes", "Node.js", "PostgreSQL", "Python", "React", "Rust", "SQL", "System Design", "TypeScript"], "overall_confidence": 0.9, "provenance": [{"field": "full_name", "source": "ats_json_ats_candidate_902.json_candidate_1", "method": "highest_authority_win"}, {"field": "emails", "source": "ats_json_ats_candidate_902.json_candidate_1, recruiter_csv_recruiter_export.csv_row_1", "method": "merged_unique_set"}, {"field": "phones", "source": "ats_json_ats_candidate_902.json_candidate_1", "method": "e164_normalization_and_dedup"}, {"field": "location", "source": "ats_json_ats_candidate_902.json_candidate_1", "method": "highest_authority_win"}, {"field": "links", "source": "multi_source", "method": "first_valid_extraction"}, {"field": "headline", "source": "multi_source", "method": "highest_authority_win"}, {"field": "skills", "source": "multi_source", "method": "taxonomy_canonicalization_and_confidence_scoring"}, {"field": "experience", "source": "multi_source", "method": "chronological_history_merge"}, {"field": "education", "source": "multi_source", "method": "structured_academics_merge"}]};
+
+        document.getElementById('conf-badge').innerText = `Confidence: ${Math.round(canonicalData.overall_confidence * 100)}%`;
+        document.getElementById('cand-id').innerText = canonicalData.candidate_id;
+        document.getElementById('disp-name').innerText = canonicalData.full_name;
+        document.getElementById('disp-emails').innerText = canonicalData.emails.join(', ') || 'None';
+        document.getElementById('disp-phones').innerText = canonicalData.phones.join(', ') || 'None';
+        document.getElementById('disp-headline').innerText = canonicalData.headline || 'None';
+
+        const skillsContainer = document.getElementById('disp-skills');
+        canonicalData.skills.forEach(s => {
+            const tag = document.createElement('div');
+            tag.className = 'skill-tag';
+            tag.innerHTML = `<span>${s.name}</span><span class="skill-conf">${Math.round(s.confidence*100)}%</span>`;
+            skillsContainer.appendChild(tag);
+        });
+
+        const provBody = document.getElementById('provenance-body');
+        canonicalData.provenance.forEach(p => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td><strong>${p.field}</strong></td><td>${p.source}</td><td><code>${p.method}</code></td>`;
+            provBody.appendChild(tr);
+        });
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if(tab === 'canonical') {
+                event.target.classList.add('active');
+                document.getElementById('json-viewer').innerText = JSON.stringify(canonicalData, null, 2);
+            } else {
+                event.target.classList.add('active');
+                document.getElementById('json-viewer').innerText = JSON.stringify(projectedData, null, 2);
+            }
+        }
+
+        document.getElementById('json-viewer').innerText = JSON.stringify(canonicalData, null, 2);
+    </script>
+</body>
+</html>

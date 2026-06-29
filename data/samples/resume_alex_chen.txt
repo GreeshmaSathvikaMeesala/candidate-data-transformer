@@ -1,0 +1,10 @@
+Alex Chen
+Senior Infrastructure & Full-Stack Engineer
+alex.chen@engineering.io | +1 (415) 555-2671 | https://linkedin.com/in/alexchen-tech | https://github.com/alexchen-dev
+
+SUMMARY
+Seasoned engineering leader with 8+ years experience designing cloud-native distributed systems, real-time analytics pipelines, and high-performance microservices.
+
+TECHNICAL SKILLS
+Languages: Python, TypeScript, Java, C++, SQL
+Frameworks & Cloud: React, Node.js, AWS, Kubernetes, Docker, PostgreSQL, GraphQL

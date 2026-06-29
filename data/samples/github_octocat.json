@@ -1,0 +1,16 @@
+{
+  "login": "alexchen-dev",
+  "name": "Alex Chen",
+  "company": "@CloudScale",
+  "blog": "https://alexchen.dev",
+  "location": "San Francisco, CA",
+  "email": "alex.chen@engineering.io",
+  "bio": "Building scalable open-source infrastructure tools. Python & Rust enthusiast.",
+  "public_repos": 42,
+  "html_url": "https://github.com/alexchen-dev",
+  "languages": ["Python", "TypeScript", "Rust", "Go"],
+  "top_repositories": [
+    { "name": "fast-pipeline", "language": "Python" },
+    { "name": "k8s-operator", "language": "Go" }
+  ]
+}
