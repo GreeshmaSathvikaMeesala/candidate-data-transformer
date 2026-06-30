@@ -8,3 +8,7 @@ Seasoned engineering leader with 8+ years experience designing cloud-native dist
 TECHNICAL SKILLS
 Languages: Python, TypeScript, Java, C++, SQL
 Frameworks & Cloud: React, Node.js, AWS, Kubernetes, Docker, PostgreSQL, GraphQL
+
+EXPERIENCE
+CloudScale Systems - Principal Architect (2022-03 to Present)
+TechCorp Inc. - Senior Staff Engineer (2018-06 to 2022-02)

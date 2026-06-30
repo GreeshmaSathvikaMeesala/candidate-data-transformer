@@ -53,6 +53,20 @@ class ResumeParser(BaseParser):
         # 6. Headline extraction (heuristic: look for second line or section title)
         headline = lines[1] if len(lines) > 1 and len(lines[1].split()) < 8 and "@" not in lines[1] else "Software Engineer"
         
+        # 7. Extract Experience (heuristic pattern matching)
+        experience = []
+        exp_pattern = r'([^\n\r-]+)\s*-\s*([^\n\r\(\)]+)\s*\((\d{4}-\d{2})\s+(?:to|-)\s+(\d{4}-\d{2}|Present)\)'
+        exp_matches = re.findall(exp_pattern, content)
+        for match in exp_matches:
+            comp, tit, st, nd = match
+            experience.append({
+                "company": comp.strip(),
+                "title": tit.strip(),
+                "start": st.strip(),
+                "end": nd.strip(),
+                "summary": "Extracted from resume work history."
+            })
+
         extracted = {
             "full_name": full_name,
             "email": primary_email,
@@ -60,7 +74,8 @@ class ResumeParser(BaseParser):
             "headline": headline,
             "linkedin_link": linkedin,
             "github_link": github,
-            "skills": found_skills
+            "skills": found_skills,
+            "experience": experience
         }
         
         extracted = {k: v for k, v in extracted.items() if v is not None and v != ""}

@@ -266,7 +266,7 @@
             resume: {
                 name: "resume_greeshma_sathvika.txt",
                 type: "resume_text",
-                content: `Greeshma Sathvika\\nSenior Infrastructure & Full-Stack Engineer\\nmgs.2005@gmail.com | +1 (415) 555-2671\\n\\nTECHNICAL SKILLS\\nPython, TypeScript, AWS, Kubernetes, Docker`
+                content: `Greeshma Sathvika\\nSenior Infrastructure & Full-Stack Engineer\\nmgs.2005@gmail.com | +1 (415) 555-2671\\n\\nTECHNICAL SKILLS\\nPython, TypeScript, AWS, Kubernetes, Docker\\n\\nEXPERIENCE\\nCloudScale Systems - Principal Architect (2022-03 to Present)\\nTechCorp Inc. - Senior Staff Engineer (2018-06 to 2022-02)`
             },
             notes: {
                 name: "recruiter_notes_greeshma.txt",
@@ -459,11 +459,25 @@
             else if (src.type === 'resume_text') {
                 let emails = src.content.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g);
                 let phones = src.content.match(/\+?\d[\d-\(\)\s]{7,15}\d/g);
+                
+                let experience = [];
+                let expMatches = [...src.content.matchAll(/([^\n\r-]+)\s*-\s*([^\n\r\(\)]+)\s*\((\d{4}-\d{2})\s+(?:to|-)\s+(\d{4}-\d{2}|Present)\)/g)];
+                expMatches.forEach(m => {
+                    experience.push({
+                        company: m[1].trim(),
+                        title: m[2].trim(),
+                        start: m[3].trim(),
+                        end: m[4].trim(),
+                        summary: "Extracted from resume work history."
+                    });
+                });
+
                 extracted = {
                     full_name: src.content.split('\n')[0].trim(),
                     email: emails ? emails[0] : null,
                     phone: phones ? phones[0] : null,
-                    skills: ["Python", "TypeScript", "AWS", "Kubernetes", "Docker"].filter(s => new RegExp('\\\\b' + s + '\\\\b', 'i').test(src.content))
+                    skills: ["Python", "TypeScript", "AWS", "Kubernetes", "Docker"].filter(s => new RegExp('\\\\b' + s + '\\\\b', 'i').test(src.content)),
+                    experience: experience
                 };
             }
             else if (src.type === 'recruiter_notes') {
@@ -554,11 +568,29 @@
                 };
             });
 
+            // Experience merge
+            let experience = [];
+            parsedRecords.forEach(rec => {
+                let ef = rec.extracted_fields;
+                if(ef.experience && Array.isArray(ef.experience)) {
+                    ef.experience.forEach(exp => {
+                        experience.push({
+                            company: exp.company,
+                            title: exp.title,
+                            start: normalizeDate(exp.start),
+                            end: normalizeDate(exp.end),
+                            summary: exp.summary || ""
+                        });
+                    });
+                }
+            });
+
             // Provenance mapping
             if(nameSrc) provenance.push({ field: "full_name", source: nameSrc, method: "highest_authority_win" });
             if(emails.length) provenance.push({ field: "emails", source: "multi_source", method: "merged_unique_set" });
             if(phones.length) provenance.push({ field: "phones", source: "multi_source", method: "e164_normalization_and_dedup" });
             if(finalSkills.length) provenance.push({ field: "skills", source: "multi_source", method: "taxonomy_canonicalization_and_confidence_scoring" });
+            if(experience.length) provenance.push({ field: "experience", source: "multi_source", method: "chronological_history_merge" });
 
             // Overall Confidence Math
             let completeness = 0;
@@ -578,6 +610,7 @@
                 location: { city: "San Francisco", region: "CA", country: "US" },
                 headline,
                 skills: finalSkills,
+                experience,
                 provenance,
                 overall_confidence: Math.round(overallConf * 100) / 100
             };
