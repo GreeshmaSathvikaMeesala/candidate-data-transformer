@@ -97,7 +97,7 @@ def main():
         print(f"🔍 Extracted {len(records)} raw source record(s) across structured and unstructured inputs.")
 
     merger = CandidateMerger()
-    canonical_candidate = merger.merge(records, candidate_id="cand_alex_chen_88")
+    canonical_candidate = merger.merge(records, candidate_id="cand_greeshma_sathvika_2005")
     canonical_dict = canonical_candidate.to_dict()
 
     valid, errors = SchemaValidator.validate_canonical(canonical_dict)

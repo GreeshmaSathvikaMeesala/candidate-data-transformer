@@ -57,17 +57,17 @@ class TestParsersAndMerger(unittest.TestCase):
 
     def test_merger_edge_case(self):
         parser = ATSJSONParser()
-        records = parser.parse('{"usr_first_name": "Alex", "usr_last_name": "Chen", "contact_email": "alex@test.com"}', "ats")
+        records = parser.parse('{"usr_first_name": "Greeshma", "usr_last_name": "Sathvika", "contact_email": "mgs.2005@gmail.com"}', "ats")
         merger = CandidateMerger()
         candidate = merger.merge(records)
-        self.assertEqual(candidate.full_name, "Alex Chen")
-        self.assertIn("alex@test.com", candidate.emails)
+        self.assertEqual(candidate.full_name, "Greeshma Sathvika")
+        self.assertIn("mgs.2005@gmail.com", candidate.emails)
         self.assertGreater(candidate.overall_confidence, 0.0)
 
 class TestProjectionEngine(unittest.TestCase):
     def test_projection(self):
         parser = ATSJSONParser()
-        records = parser.parse('{"usr_first_name": "Alex", "usr_last_name": "Chen", "contact_email": "alex@test.com", "technical_skills": ["ReactJS"]}', "ats")
+        records = parser.parse('{"usr_first_name": "Greeshma", "usr_last_name": "Sathvika", "contact_email": "mgs.2005@gmail.com", "technical_skills": ["ReactJS"]}', "ats")
         merger = CandidateMerger()
         candidate = merger.merge(records)
         
@@ -79,8 +79,8 @@ class TestProjectionEngine(unittest.TestCase):
         }
         engine = ProjectionEngine()
         projected = engine.project(candidate, config)
-        self.assertEqual(projected["full_name"], "Alex Chen")
-        self.assertEqual(projected["primary_email"], "alex@test.com")
+        self.assertEqual(projected["full_name"], "Greeshma Sathvika")
+        self.assertEqual(projected["primary_email"], "mgs.2005@gmail.com")
 
 if __name__ == "__main__":
     unittest.main()

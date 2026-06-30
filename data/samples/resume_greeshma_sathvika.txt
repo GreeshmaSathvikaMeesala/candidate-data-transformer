@@ -1,6 +1,6 @@
-Alex Chen
+Greeshma Sathvika
 Senior Infrastructure & Full-Stack Engineer
-alex.chen@engineering.io | +1 (415) 555-2671 | https://linkedin.com/in/alexchen-tech | https://github.com/alexchen-dev
+mgs.2005@gmail.com | +1 (415) 555-2671 | https://linkedin.com/in/greeshmasathvika-tech | https://github.com/greeshmasathvika-dev
 
 SUMMARY
 Seasoned engineering leader with 8+ years experience designing cloud-native distributed systems, real-time analytics pipelines, and high-performance microservices.

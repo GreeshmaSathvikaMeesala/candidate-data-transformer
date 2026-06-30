@@ -1,9 +1,8 @@
 {
-  "candidate_id": "cand_alex_chen_88",
-  "full_name": "Alexander Chen",
+  "candidate_id": "cand_greeshma_sathvika_2005",
+  "full_name": "Greeshma Sathvika",
   "emails": [
-    "alex.chen.work@gmail.com",
-    "alex.chen@engineering.io"
+    "mgs.2005@gmail.com"
   ],
   "phones": [
     "+14155552671"
@@ -14,9 +13,9 @@
     "country": "US"
   },
   "links": {
-    "linkedin": "https://linkedin.com/in/alexchen-tech",
-    "github": "https://github.com/alexchen-dev",
-    "portfolio": "https://alexchen.dev",
+    "linkedin": "https://linkedin.com/in/greeshmasathvika-tech",
+    "github": "https://github.com/greeshmasathvika-dev",
+    "portfolio": "https://greeshmasathvika.dev",
     "other": []
   },
   "headline": "Lead Distributed Systems Engineer",
@@ -27,7 +26,7 @@
       "confidence": 1.0,
       "sources": [
         "ats_json_ats_candidate_902.json_candidate_1",
-        "resume_text_resume_alex_chen.txt"
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     },
     {
@@ -35,14 +34,14 @@
       "confidence": 1.0,
       "sources": [
         "ats_json_ats_candidate_902.json_candidate_1",
-        "resume_text_resume_alex_chen.txt"
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     },
     {
       "name": "Go",
       "confidence": 0.8,
       "sources": [
-        "github_api_github_octocat.json_alexchen-dev"
+        "github_api_github_octocat.json_greeshmasathvika-dev"
       ]
     },
     {
@@ -50,14 +49,14 @@
       "confidence": 1.0,
       "sources": [
         "ats_json_ats_candidate_902.json_candidate_1",
-        "resume_text_resume_alex_chen.txt"
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     },
     {
       "name": "Java",
       "confidence": 0.9,
       "sources": [
-        "resume_text_resume_alex_chen.txt"
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     },
     {
@@ -72,15 +71,15 @@
       "confidence": 1.0,
       "sources": [
         "ats_json_ats_candidate_902.json_candidate_1",
-        "recruiter_notes_recruiter_notes_alex.txt",
-        "resume_text_resume_alex_chen.txt"
+        "recruiter_notes_recruiter_notes_greeshma.txt",
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     },
     {
       "name": "Node.js",
       "confidence": 0.9,
       "sources": [
-        "resume_text_resume_alex_chen.txt"
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     },
     {
@@ -88,7 +87,7 @@
       "confidence": 1.0,
       "sources": [
         "recruiter_csv_recruiter_export.csv_row_1",
-        "resume_text_resume_alex_chen.txt"
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     },
     {
@@ -96,10 +95,10 @@
       "confidence": 1.0,
       "sources": [
         "ats_json_ats_candidate_902.json_candidate_1",
-        "github_api_github_octocat.json_alexchen-dev",
+        "github_api_github_octocat.json_greeshmasathvika-dev",
         "recruiter_csv_recruiter_export.csv_row_1",
-        "recruiter_notes_recruiter_notes_alex.txt",
-        "resume_text_resume_alex_chen.txt"
+        "recruiter_notes_recruiter_notes_greeshma.txt",
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     },
     {
@@ -107,28 +106,28 @@
       "confidence": 1.0,
       "sources": [
         "recruiter_csv_recruiter_export.csv_row_1",
-        "resume_text_resume_alex_chen.txt"
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     },
     {
       "name": "Rust",
       "confidence": 0.8,
       "sources": [
-        "github_api_github_octocat.json_alexchen-dev"
+        "github_api_github_octocat.json_greeshmasathvika-dev"
       ]
     },
     {
       "name": "SQL",
       "confidence": 0.9,
       "sources": [
-        "resume_text_resume_alex_chen.txt"
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     },
     {
       "name": "System Design",
       "confidence": 0.7,
       "sources": [
-        "recruiter_notes_recruiter_notes_alex.txt"
+        "recruiter_notes_recruiter_notes_greeshma.txt"
       ]
     },
     {
@@ -136,8 +135,8 @@
       "confidence": 1.0,
       "sources": [
         "ats_json_ats_candidate_902.json_candidate_1",
-        "github_api_github_octocat.json_alexchen-dev",
-        "resume_text_resume_alex_chen.txt"
+        "github_api_github_octocat.json_greeshmasathvika-dev",
+        "resume_text_resume_greeshma_sathvika.txt"
       ]
     }
   ],
@@ -173,7 +172,7 @@
     },
     {
       "field": "emails",
-      "source": "ats_json_ats_candidate_902.json_candidate_1, recruiter_csv_recruiter_export.csv_row_1",
+      "source": "ats_json_ats_candidate_902.json_candidate_1",
       "method": "merged_unique_set"
     },
     {

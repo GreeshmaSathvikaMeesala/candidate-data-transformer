@@ -1,6 +1,6 @@
 {
-  "full_name": "Alexander Chen",
-  "primary_email": "alex.chen.work@gmail.com",
+  "full_name": "Greeshma Sathvika",
+  "primary_email": "mgs.2005@gmail.com",
   "phone": "+14155552671",
   "skills": [
     "Amazon Web Services",
@@ -28,7 +28,7 @@
     },
     {
       "field": "emails",
-      "source": "ats_json_ats_candidate_902.json_candidate_1, recruiter_csv_recruiter_export.csv_row_1",
+      "source": "ats_json_ats_candidate_902.json_candidate_1",
       "method": "merged_unique_set"
     },
     {

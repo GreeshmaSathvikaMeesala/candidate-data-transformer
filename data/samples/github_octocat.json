@@ -1,13 +1,13 @@
 {
-  "login": "alexchen-dev",
-  "name": "Alex Chen",
+  "login": "greeshmasathvika-dev",
+  "name": "Greeshma Sathvika",
   "company": "@CloudScale",
-  "blog": "https://alexchen.dev",
+  "blog": "https://greeshmasathvika.dev",
   "location": "San Francisco, CA",
-  "email": "alex.chen@engineering.io",
+  "email": "mgs.2005@gmail.com",
   "bio": "Building scalable open-source infrastructure tools. Python & Rust enthusiast.",
   "public_repos": 42,
-  "html_url": "https://github.com/alexchen-dev",
+  "html_url": "https://github.com/greeshmasathvika-dev",
   "languages": ["Python", "TypeScript", "Rust", "Go"],
   "top_repositories": [
     { "name": "fast-pipeline", "language": "Python" },
