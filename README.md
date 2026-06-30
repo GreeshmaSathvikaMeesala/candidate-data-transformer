@@ -49,7 +49,8 @@ candidate-data-transformer/
 │   ├── configs/                 # Projection configs (default_config.json, custom_projection.json)
 │   ├── output_canonical.json    # Transformed canonical profile output
 │   ├── output_projected.json    # Transformed projected custom profile output
-│   └── web_dashboard.html       # Generated interactive HTML visualizer
+│   ├── web_dashboard.html       # Generated interactive HTML visualizer
+│   └── web_playground.html      # Real-time interactive playground UI
 ├── scripts/
 │   ├── generate_design_doc.py   # PDF Design Document generator
 │   └── generate_web_view.py    # Web dashboard runner
@@ -88,12 +89,9 @@ To apply the runtime projection config (reshaping output schema, remapping field
 python src/cli.py --input ./data/samples --config ./data/configs/custom_projection.json --output ./data/output_projected.json
 ```
 
-### 5. Launch Interactive Web Visualizer
-Generate and view the visual dashboard in your browser:
-```bash
-python scripts/generate_web_view.py
-```
-*Open `data/web_dashboard.html` in any web browser to explore candidate profiles, provenance traces, and runtime JSON views interactively!*
+### 5. Launch Interactive Web Dashboard & Playground
+- **Static Dashboard**: Open [web_dashboard.html](file:///C:/Users/greeshma/.gemini/antigravity/scratch/candidate-data-transformer/data/web_dashboard.html) in your browser to inspect current canonical profiles and metadata.
+- **Interactive Playground**: Open [web_playground.html](file:///C:/Users/greeshma/.gemini/antigravity/scratch/candidate-data-transformer/data/web_playground.html) in your browser. Paste custom resumes, CSVs, or notes, select source types, and watch the system resolve entities, normalize fields, track provenance, and project JSON in real-time!
 
 ### 6. Regenerate Technical Design Document PDF
 ```bash

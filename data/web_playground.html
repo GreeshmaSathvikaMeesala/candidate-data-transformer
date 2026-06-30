@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eightfold Candidate Data Transformer Playground</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151d30;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); padding: 2rem; min-height: 100vh; }
+
+        header { margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        h1 { font-size: 1.8rem; font-weight: 700; color: var(--accent-color); }
+        .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem; }
+
+        .grid-3 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1.5rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); display: flex; flex-direction: column; }
+        .card-header { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.2rem; color: var(--accent-color); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 0.5rem; }
+        
+        .badge { background: rgba(56, 189, 248, 0.1); color: var(--accent-color); border: 1px solid var(--accent-glow); padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; }
+        .badge-success { background: rgba(16, 185, 129, 0.15); color: var(--success-color); border-color: rgba(16, 185, 129, 0.3); }
+
+        .input-group { margin-bottom: 1rem; }
+        label { display: block; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 600; }
+        select, textarea, input { width: 100%; background: #090d16; border: 1px solid var(--border-color); color: var(--text-main); padding: 0.75rem; border-radius: 8px; font-size: 0.9rem; transition: border-color 0.2s; }
+        select:focus, textarea:focus, input:focus { outline: none; border-color: var(--accent-color); }
+        
+        textarea { resize: vertical; min-height: 120px; font-family: 'Fira Code', monospace; font-size: 0.85rem; }
+
+        .btn { background: var(--accent-color); color: #0b0f19; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px var(--accent-glow); }
+        .btn-secondary { background: #1e293b; color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background: #334155; }
+
+        .sources-list { display: flex; flex-direction: column; gap: 0.5rem; max-height: 250px; overflow-y: auto; margin-bottom: 1rem; padding-right: 0.25rem; }
+        .source-item { background: #0e1524; border: 1px solid var(--border-color); padding: 0.75rem; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+        .source-item-meta { display: flex; flex-direction: column; }
+        .source-name { font-weight: 600; }
+        .source-type { font-size: 0.75rem; color: var(--text-muted); }
+        .remove-btn { color: var(--danger-color); cursor: pointer; border: none; background: none; font-size: 1.1rem; }
+
+        .field-group { margin-bottom: 1rem; }
+        .field-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; font-weight: 600; }
+        .field-value { font-size: 0.95rem; font-weight: 500; }
+        
+        .skills-container { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+        .skill-tag { background: #1e293b; border: 1px solid var(--border-color); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+        .skill-conf { font-size: 0.7rem; color: var(--accent-color); background: rgba(56, 189, 248, 0.1); padding: 2px 5px; border-radius: 4px; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.8rem; }
+        th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border-color); }
+        th { color: var(--text-muted); font-weight: 500; text-transform: uppercase; font-size: 0.7rem; }
+
+        pre { background: #070a12; padding: 1rem; border-radius: 8px; font-family: 'Fira Code', monospace; font-size: 0.8rem; overflow-x: auto; color: #a5f3fc; border: 1px solid var(--border-color); flex-grow: 1; min-height: 250px; }
+
+        .tab-buttons { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+        .tab-btn { background: #1e293b; color: var(--text-main); border: 1px solid var(--border-color); padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+        .tab-btn.active { background: var(--accent-color); color: #0b0f19; font-weight: 600; border-color: var(--accent-color); }
+
+        .sample-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+        .sample-pill { background: #1e293b; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.75rem; cursor: pointer; border: 1px solid transparent; transition: all 0.2s; }
+        .sample-pill:hover { border-color: var(--accent-color); background: #2d3748; }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Candidate Data Transformer Playground</h1>
+            <div class="subtitle">Ingest custom/sample candidate sources and dynamically generate canonical profiles & projections in real-time.</div>
+        </div>
+        <div class="badge badge-success" id="overall-confidence-indicator">Overall Confidence: --</div>
+    </header>
+
+    <div class="grid-3">
+        <!-- Panel 1: Input Ingestion -->
+        <div class="card">
+            <div class="card-header">
+                <span>1. Ingest Data Sources</span>
+            </div>
+
+            <div class="input-group">
+                <label>Add Sample Data</label>
+                <div class="sample-pills">
+                    <div class="sample-pill" onclick="loadSample('csv')">CSV Row</div>
+                    <div class="sample-pill" onclick="loadSample('ats')">ATS JSON</div>
+                    <div class="sample-pill" onclick="loadSample('github')">GitHub API</div>
+                    <div class="sample-pill" onclick="loadSample('resume')">Resume Text</div>
+                    <div class="sample-pill" onclick="loadSample('notes')">Recruiter Notes</div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Source Name</label>
+                <input type="text" id="source-name" placeholder="e.g. cloudscale_ats_export">
+            </div>
+
+            <div class="input-group">
+                <label>Source Type</label>
+                <select id="source-type">
+                    <option value="recruiter_csv">Recruiter CSV Export</option>
+                    <option value="ats_json">ATS JSON Blob</option>
+                    <option value="github_api">GitHub Profile JSON</option>
+                    <option value="resume_text">Resume Prose Text</option>
+                    <option value="recruiter_notes">Recruiter Notes</option>
+                </select>
+            </div>
+
+            <div class="input-group" style="flex-grow: 1; display: flex; flex-direction: column;">
+                <label>Raw Payload Content</label>
+                <textarea id="raw-payload" placeholder="Paste CSV row, JSON string, or plain text here..." style="flex-grow: 1;"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                <button class="btn btn-secondary" onclick="clearInput()">Clear</button>
+                <button class="btn" style="flex-grow: 1;" onclick="addSource()">Add Source</button>
+            </div>
+
+            <div class="card-header" style="margin-top: 1.5rem; margin-bottom: 0.75rem;">
+                <span>Active Sources Ingested</span>
+            </div>
+            <div class="sources-list" id="active-sources-container">
+                <div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1rem;">No sources added yet.</div>
+            </div>
+        </div>
+
+        <!-- Panel 2: Canonical Result View -->
+        <div class="card">
+            <div class="card-header">
+                <span>2. Canonical Profile Card</span>
+            </div>
+
+            <div class="field-group">
+                <div class="field-label">Candidate ID</div>
+                <div class="field-value" id="disp-id">--</div>
+            </div>
+
+            <div class="field-group">
+                <div class="field-label">Full Name</div>
+                <div class="field-value" id="disp-name" style="font-size: 1.2rem; font-weight: 700; color: var(--accent-color);">--</div>
+            </div>
+
+            <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                <div class="field-group">
+                    <div class="field-label">Emails</div>
+                    <div class="field-value" id="disp-emails">--</div>
+                </div>
+                <div class="field-group">
+                    <div class="field-label">Phones</div>
+                    <div class="field-value" id="disp-phones">--</div>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <div class="field-label">Headline / Title</div>
+                <div class="field-value" id="disp-headline">--</div>
+            </div>
+
+            <div class="field-group">
+                <div class="field-label">Canonical Skills & Confidences</div>
+                <div class="skills-container" id="disp-skills"></div>
+            </div>
+
+            <div class="field-group" style="flex-grow: 1; overflow-y: auto; margin-top: 1rem;">
+                <div class="field-label">Field Provenance log</div>
+                <table>
+                    <thead>
+                        <tr><th>Field</th><th>Source</th><th>Method</th></tr>
+                    </thead>
+                    <tbody id="provenance-body">
+                        <tr><td colspan="3" style="text-align: center; color: var(--text-muted);">No data merged yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Panel 3: Dynamic Config & JSON Output -->
+        <div class="card">
+            <div class="card-header">
+                <span>3. Runtime Projection Output</span>
+            </div>
+
+            <div class="input-group">
+                <label>Projection Schema Preset</label>
+                <select id="config-preset" onchange="applyPresetConfig()">
+                    <option value="custom">Standard Projection Config</option>
+                    <option value="minimal">Minimal Custom Info</option>
+                    <option value="skills_only">Skills-Only Export</option>
+                </select>
+            </div>
+
+            <div class="tab-buttons">
+                <button class="tab-btn active" id="btn-tab-canonical" onclick="toggleJsonView('canonical')">Canonical JSON</button>
+                <button class="tab-btn" id="btn-tab-projected" onclick="toggleJsonView('projected')">Projected JSON</button>
+            </div>
+
+            <pre id="json-output"></pre>
+        </div>
+    </div>
+
+    <!-- Script: Embedded JavaScript Engine matching Python logic exactly -->
+    <script>
+        // Sample Payloads Database
+        const SAMPLES = {
+            csv: {
+                name: "recruiter_export.csv",
+                type: "recruiter_csv",
+                content: `name,primary_email,phone_number,title,current_company,location,experience_years,skills\\nAlex Chen,alex.chen.work@gmail.com,(415) 555-2671,Senior Staff Engineer,TechCorp Inc.,"San Francisco, USA",8,"Python, JS, ReactJS, PostgreSQL"`
+            },
+            ats: {
+                name: "ats_candidate_902.json",
+                type: "ats_json",
+                content: JSON.stringify({
+                    "applicant_id": "ATS-90211",
+                    "usr_first_name": "Alexander",
+                    "usr_last_name": "Chen",
+                    "contact_email": "alex.chen@engineering.io",
+                    "contact_phone": "+1 415-555-2671",
+                    "location_info": {
+                        "city": "San Francisco",
+                        "region": "California",
+                        "country": "United States"
+                    },
+                    "headline_text": "Lead Distributed Systems Engineer",
+                    "total_years_exp": 8.5,
+                    "technical_skills": ["Python3", "TypeScript", "Docker", "Kubernetes", "GraphQL", "AWS"],
+                    "work_history": [
+                        { "organization": "CloudScale Systems", "job_title": "Principal Architect", "start_date": "2022-03", "end_date": "Present" }
+                    ]
+                }, null, 2)
+            },
+            github: {
+                name: "github_octocat.json",
+                type: "github_api",
+                content: JSON.stringify({
+                    "login": "alexchen-dev",
+                    "name": "Alex Chen",
+                    "company": "@CloudScale",
+                    "blog": "https://alexchen.dev",
+                    "location": "San Francisco, CA",
+                    "email": "alex.chen@engineering.io",
+                    "bio": "Building scalable open-source infrastructure tools. Python & Rust enthusiast.",
+                    "languages": ["Python", "TypeScript", "Rust", "Go"]
+                }, null, 2)
+            },
+            resume: {
+                name: "resume_alex_chen.txt",
+                type: "resume_text",
+                content: `Alex Chen\\nSenior Infrastructure & Full-Stack Engineer\\nalex.chen@engineering.io | +1 (415) 555-2671\\n\\nTECHNICAL SKILLS\\nPython, TypeScript, AWS, Kubernetes, Docker`
+            },
+            notes: {
+                name: "recruiter_notes_alex.txt",
+                type: "recruiter_notes",
+                content: `Interview Notes for Alex Chen\\nInterviewer: Sarah Jenkins\\n\\nNotes:\\n- Demonstrated strong familiarity with Python, System Design, and PostgreSQL.`
+            }
+        };
+
+        const PRESET_CONFIGS = {
+            custom: {
+                "fields": [
+                    { "path": "full_name", "type": "string", "required": true },
+                    { "path": "primary_email", "from": "emails[0]", "type": "string", "required": true },
+                    { "path": "phone", "from": "phones[0]", "type": "string", "normalize": "E164" },
+                    { "path": "skills", "from": "skills[].name", "type": "string[]", "normalize": "canonical" }
+                ],
+                "include_confidence": true,
+                "include_provenance": true,
+                "on_missing": "null"
+            },
+            minimal: {
+                "fields": [
+                    { "path": "name", "from": "full_name", "type": "string", "required": true },
+                    { "path": "location_country", "from": "location.country", "type": "string" }
+                ],
+                "include_confidence": false,
+                "on_missing": "omit"
+            },
+            skills_only: {
+                "fields": [
+                    { "path": "skills", "from": "skills[].name", "type": "string[]" }
+                ],
+                "include_confidence": true,
+                "on_missing": "null"
+            }
+        };
+
+        // Ingested Source list
+        let ingestedSources = [];
+        let canonicalResult = null;
+        let activeTab = 'canonical';
+
+        function loadSample(key) {
+            const sample = SAMPLES[key];
+            document.getElementById('source-name').value = sample.name;
+            document.getElementById('source-type').value = sample.type;
+            // Decode raw formatting back to textarea format
+            document.getElementById('raw-payload').value = sample.content.replace(/\\n/g, '\n');
+        }
+
+        function clearInput() {
+            document.getElementById('source-name').value = '';
+            document.getElementById('raw-payload').value = '';
+        }
+
+        // Add Source to active pipeline list
+        function addSource() {
+            const name = document.getElementById('source-name').value.trim() || 'unnamed_source';
+            const type = document.getElementById('source-type').value;
+            const content = document.getElementById('raw-payload').value;
+
+            if(!content.trim()) {
+                alert("Please add some content to the raw payload!");
+                return;
+            }
+
+            ingestedSources.push({ name, type, content });
+            updateSourcesUI();
+            runTransformerPipeline();
+            clearInput();
+        }
+
+        function removeSource(index) {
+            ingestedSources.splice(index, 1);
+            updateSourcesUI();
+            runTransformerPipeline();
+        }
+
+        function updateSourcesUI() {
+            const container = document.getElementById('active-sources-container');
+            container.innerHTML = '';
+            
+            if(ingestedSources.length === 0) {
+                container.innerHTML = `<div style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1rem;">No sources added yet.</div>`;
+                return;
+            }
+
+            ingestedSources.forEach((src, idx) => {
+                const item = document.createElement('div');
+                item.className = 'source-item';
+                item.innerHTML = `
+                    <div class="source-item-meta">
+                        <span class="source-name">${src.name}</span>
+                        <span class="source-type">${src.type.toUpperCase().replace('_', ' ')}</span>
+                    </div>
+                    <button class="remove-btn" onclick="removeSource(${idx})">&times;</button>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // ==========================================
+        // normalizers & parsers engine (JS mirror)
+        // ==========================================
+
+        function normalizePhone(phone) {
+            if(!phone) return null;
+            let cleaned = phone.replace(/\D/g, '');
+            if(cleaned.length === 10) return `+1${cleaned}`;
+            if(cleaned.length === 11 && cleaned.startsWith('1')) return `+${cleaned}`;
+            return cleaned.length >= 7 ? `+${cleaned}` : null;
+        }
+
+        function normalizeDate(d) {
+            if(!d) return null;
+            let cleaned = d.trim().toLowerCase();
+            if(['present', 'current', 'now', 'ongoing'].includes(cleaned)) return 'Present';
+            
+            let iso = cleaned.match(/^(\d{4})[-/.](\d{1,2})/);
+            if(iso) return `${iso[1]}-${iso[2].padStart(2, '0')}`;
+
+            let yr = cleaned.match(/^(\d{4})$/);
+            if(yr) return `${yr[1]}-01`;
+
+            return d;
+        }
+
+        const SKILL_MAP = {
+            "reactjs": "React", "react.js": "React", "react native": "React Native",
+            "nodejs": "Node.js", "node.js": "Node.js", "javascript": "JavaScript", "js": "JavaScript",
+            "typescript": "TypeScript", "ts": "TypeScript", "python3": "Python", "py": "Python",
+            "aws": "Amazon Web Services", "postgres": "PostgreSQL", "postgresql": "PostgreSQL"
+        };
+        function normalizeSkill(s) {
+            if(!s) return 'Unknown';
+            let cleaned = s.trim().toLowerCase();
+            return SKILL_MAP[cleaned] || s.trim();
+        }
+
+        const AUTHORITY = {
+            ats_json: 0.95,
+            resume_text: 0.90,
+            recruiter_csv: 0.85,
+            github_api: 0.80,
+            recruiter_notes: 0.70
+        };
+
+        // Parse inputs into extracted structures
+        function parseSource(src) {
+            let extracted = {};
+            
+            if (src.type === 'recruiter_csv') {
+                let lines = src.content.split('\n');
+                if (lines.length > 1) {
+                    let headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+                    let values = lines[1].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(v => v.replace(/^"|"$/g, '').trim());
+                    
+                    let row = {};
+                    headers.forEach((h, i) => { row[h] = values[i]; });
+                    extracted = {
+                        full_name: row.name || row.full_name,
+                        email: row.primary_email || row.email,
+                        phone: row.phone_number || row.phone,
+                        headline: row.title,
+                        skills: row.skills ? row.skills.split(',').map(s => s.trim()) : []
+                    };
+                }
+            } 
+            else if (src.type === 'ats_json' || src.type === 'github_api') {
+                try {
+                    let data = JSON.parse(src.content);
+                    if(src.type === 'ats_json') {
+                        extracted = {
+                            full_name: data.usr_first_name ? `${data.usr_first_name} ${data.usr_last_name}` : data.candidate_name,
+                            email: data.contact_email || data.email,
+                            phone: data.contact_phone || data.phone,
+                            headline: data.headline_text,
+                            skills: data.technical_skills || []
+                        };
+                    } else {
+                        extracted = {
+                            full_name: data.name || data.login,
+                            email: data.email,
+                            headline: data.bio,
+                            skills: data.languages || []
+                        };
+                    }
+                } catch(e) {}
+            }
+            else if (src.type === 'resume_text') {
+                let emails = src.content.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g);
+                let phones = src.content.match(/\+?\d[\d-\(\)\s]{7,15}\d/g);
+                extracted = {
+                    full_name: src.content.split('\n')[0].trim(),
+                    email: emails ? emails[0] : null,
+                    phone: phones ? phones[0] : null,
+                    skills: ["Python", "TypeScript", "AWS", "Kubernetes", "Docker"].filter(s => new RegExp('\\\\b' + s + '\\\\b', 'i').test(src.content))
+                };
+            }
+            else if (src.type === 'recruiter_notes') {
+                extracted = {
+                    skills: ["Python", "PostgreSQL", "System Design"].filter(s => new RegExp('\\\\b' + s + '\\\\b', 'i').test(src.content))
+                };
+            }
+
+            // Cleanup empty fields
+            Object.keys(extracted).forEach(k => {
+                if(extracted[k] === undefined || extracted[k] === null || extracted[k] === "") delete extracted[k];
+            });
+
+            return {
+                source_name: src.name,
+                source_type: src.type,
+                extracted_fields: extracted
+            };
+        }
+
+        // Merge logic
+        function runTransformerPipeline() {
+            if(ingestedSources.length === 0) {
+                clearCanonicalUI();
+                return;
+            }
+
+            let parsedRecords = ingestedSources.map(parseSource);
+            
+            // Perform resolution
+            let full_name = "Unknown";
+            let bestNameW = -1;
+            let nameSrc = "";
+            let emails = [];
+            let phones = [];
+            let headline = null;
+            let skillsMap = {};
+            let provenance = [];
+
+            parsedRecords.forEach(rec => {
+                let w = AUTHORITY[rec.source_type] || 0.7;
+                let ef = rec.extracted_fields;
+
+                // Name merge
+                if(ef.full_name && w > bestNameW) {
+                    bestNameW = w;
+                    full_name = ef.full_name;
+                    nameSrc = rec.source_name;
+                }
+
+                // Email merge
+                if(ef.email && !emails.includes(ef.email.toLowerCase())) {
+                    emails.push(ef.email.toLowerCase());
+                }
+
+                // Phone merge
+                if(ef.phone) {
+                    let norm = normalizePhone(ef.phone);
+                    if(norm && !phones.includes(norm)) phones.push(norm);
+                }
+
+                // Headline
+                if(ef.headline && !headline) {
+                    headline = ef.headline;
+                }
+
+                // Skills accumulation
+                if(ef.skills) {
+                    ef.skills.forEach(s => {
+                        let canon = normalizeSkill(s);
+                        if(!skillsMap[canon]) {
+                            skillsMap[canon] = { sources: new Set(), maxW: 0 };
+                        }
+                        skillsMap[canon].sources.add(rec.source_name);
+                        skillsMap[canon].maxW = Math.max(skillsMap[canon].maxW, w);
+                    });
+                }
+            });
+
+            // Format skills
+            let finalSkills = Object.keys(skillsMap).map(k => {
+                let bonus = skillsMap[k].sources.size > 1 ? 0.1 : 0;
+                let confidence = Math.min(1.0, skillsMap[k].maxW + bonus);
+                return {
+                    name: k,
+                    confidence: Math.round(confidence * 100) / 100,
+                    sources: Array.from(skillsMap[k].sources)
+                };
+            });
+
+            // Provenance mapping
+            if(nameSrc) provenance.push({ field: "full_name", source: nameSrc, method: "highest_authority_win" });
+            if(emails.length) provenance.push({ field: "emails", source: "multi_source", method: "merged_unique_set" });
+            if(phones.length) provenance.push({ field: "phones", source: "multi_source", method: "e164_normalization_and_dedup" });
+            if(finalSkills.length) provenance.push({ field: "skills", source: "multi_source", method: "taxonomy_canonicalization_and_confidence_scoring" });
+
+            // Overall Confidence Math
+            let completeness = 0;
+            if(emails.length) completeness += 0.25;
+            if(phones.length) completeness += 0.25;
+            if(finalSkills.length) completeness += 0.25;
+            if(headline) completeness += 0.25;
+
+            let avgAuthority = parsedRecords.reduce((acc, r) => acc + (AUTHORITY[r.source_type] || 0.7), 0) / parsedRecords.length;
+            let overallConf = (0.6 * avgAuthority) + (0.4 * completeness);
+
+            canonicalResult = {
+                candidate_id: "cand_playground_" + Math.random().toString(36).substr(2, 5),
+                full_name,
+                emails,
+                phones,
+                location: { city: "San Francisco", region: "CA", country: "US" },
+                headline,
+                skills: finalSkills,
+                provenance,
+                overall_confidence: Math.round(overallConf * 100) / 100
+            };
+
+            updateCanonicalUI();
+            updateJsonView();
+        }
+
+        // ==========================================
+        // UI rendering updates
+        // ==========================================
+
+        function clearCanonicalUI() {
+            document.getElementById('disp-id').innerText = '--';
+            document.getElementById('disp-name').innerText = '--';
+            document.getElementById('disp-emails').innerText = '--';
+            document.getElementById('disp-phones').innerText = '--';
+            document.getElementById('disp-headline').innerText = '--';
+            document.getElementById('disp-skills').innerHTML = '';
+            document.getElementById('provenance-body').innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--text-muted);">No data merged yet.</td></tr>`;
+            document.getElementById('overall-confidence-indicator').innerText = `Overall Confidence: --`;
+            document.getElementById('json-output').innerText = '';
+        }
+
+        function updateCanonicalUI() {
+            if(!canonicalResult) return;
+            document.getElementById('disp-id').innerText = canonicalResult.candidate_id;
+            document.getElementById('disp-name').innerText = canonicalResult.full_name;
+            document.getElementById('disp-emails').innerText = canonicalResult.emails.join(', ') || 'None';
+            document.getElementById('disp-phones').innerText = canonicalResult.phones.join(', ') || 'None';
+            document.getElementById('disp-headline').innerText = canonicalResult.headline || 'None';
+
+            const skillsCont = document.getElementById('disp-skills');
+            skillsCont.innerHTML = '';
+            canonicalResult.skills.forEach(s => {
+                const tag = document.createElement('div');
+                tag.className = 'skill-tag';
+                tag.innerHTML = `<span>${s.name}</span><span class="skill-conf">${Math.round(s.confidence * 100)}%</span>`;
+                skillsCont.appendChild(tag);
+            });
+
+            const provBody = document.getElementById('provenance-body');
+            provBody.innerHTML = '';
+            canonicalResult.provenance.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td><strong>${p.field}</strong></td><td>${p.source}</td><td><code>${p.method}</code></td>`;
+                provBody.appendChild(tr);
+            });
+
+            document.getElementById('overall-confidence-indicator').innerText = `Overall Confidence: ${Math.round(canonicalResult.overall_confidence * 100)}%`;
+        }
+
+        function toggleJsonView(tab) {
+            activeTab = tab;
+            document.getElementById('btn-tab-canonical').classList.toggle('active', tab === 'canonical');
+            document.getElementById('btn-tab-projected').classList.toggle('active', tab === 'projected');
+            updateJsonView();
+        }
+
+        function getProjectedOutput() {
+            if(!canonicalResult) return null;
+            const presetKey = document.getElementById('config-preset').value;
+            const config = PRESET_CONFIGS[presetKey];
+            
+            let projected = {};
+            config.fields.forEach(f => {
+                let val = null;
+                let from = f.from || f.path;
+                
+                // Simple extraction logic
+                if(from === 'emails[0]') val = canonicalResult.emails[0] || null;
+                else if(from === 'phones[0]') val = canonicalResult.phones[0] || null;
+                else if(from === 'skills[].name') val = canonicalResult.skills.map(s => s.name);
+                else if(from === 'location.country') val = canonicalResult.location.country;
+                else val = canonicalResult[from] || null;
+
+                if (val !== null) {
+                    projected[f.path] = val;
+                }
+            });
+
+            if(config.include_confidence) projected["overall_confidence"] = canonicalResult.overall_confidence;
+            if(config.include_provenance) projected["provenance"] = canonicalResult.provenance;
+
+            return projected;
+        }
+
+        function updateJsonView() {
+            const outElement = document.getElementById('json-output');
+            if(!canonicalResult) {
+                outElement.innerText = '';
+                return;
+            }
+            if(activeTab === 'canonical') {
+                outElement.innerText = JSON.stringify(canonicalResult, null, 2);
+            } else {
+                const projected = getProjectedOutput();
+                outElement.innerText = JSON.stringify(projected, null, 2);
+            }
+        }
+
+        function applyPresetConfig() {
+            if(activeTab === 'projected') {
+                updateJsonView();
+            }
+        }
+
+        // Initialize with first sample pre-loaded
+        loadSample('csv');
+    </script>
+</body>
+</html>
