@@ -1,6 +1,5 @@
 # Eightfold Multi-Source Candidate Data Transformer
 
-> Industrial-grade deterministic candidate data transformation pipeline built for the Eightfold Software Engineering Assignment (Jul–Dec 2026).
 
 ---
 
